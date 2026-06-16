@@ -1,28 +1,32 @@
-# Nieograniczony problem plecakowy (Java). Projekt realizowany w celach laboratorium Platform Programistycznych .NET i Java
+# Nieograniczony problem plecakowy (Java)
 
-Projekt wykonany w ramach przedmiotu **Platformy Programistyczne .NET i Java**.
+Projekt realizowany w celach laboratorium Platform Programistycznych .NET i Java
 
 ## Opis projektu
 
-Aplikacja implementuje rozwiązanie nieograniczonego problemu plecakowego (Unbounded Knapsack Problem).
+Aplikacja implementuje rozwiązanie **nieograniczonego problemu plecakowego (Unbounded Knapsack Problem)**.
 
 Projekt składa się z:
 
 - generatora losowych instancji problemu,
-- algorytmu aproksymacyjnego Dantziga,
-- aplikacji okienkowej JavaFX umożliwiającej rozwiązanie problemu.
+- implementacji algorytmu aproksymacyjnego Dantziga,
+- aplikacji konsolowej umożliwiającej rozwiązanie problemu,
+- testów jednostkowych JUnit.
 
 ## Struktura projektu
 
 ```text
-src/main/java/org/example/
- ├── Main.java
- ├── Problem.java
- ├── Przedmiot.java
- └── Result.java
+src/main/java/org/knapsack/
+├── Main.java
+├── Problem.java
+├── Item.java
+└── Result.java
+
+src/test/java/org/knapsack/
+└── ProblemTest.java
 ```
 
-# Opis działania programu
+## Opis działania programu
 
 Program rozwiązuje nieograniczony problem plecakowy (Unbounded Knapsack Problem).
 
@@ -38,15 +42,15 @@ Użytkownik podaje:
 - wartość ziarna generatora (seed),
 - pojemność plecaka.
 
-Na podstawie podanego ziarna generator pseudolosowy tworzy określoną liczbę przedmiotów. Każdy przedmiot posiada:
+Na podstawie podanego ziarna generator pseudolosowy tworzy określoną liczbę przedmiotów.
+
+Każdy przedmiot posiada:
 
 - numer identyfikacyjny,
-- wartość (`value`),
-- wagę (`weight`).
+- wartość (value),
+- wagę (weight).
 
 Wartości oraz wagi są losowane z przedziału od 1 do 10.
-
----
 
 ### 2. Sortowanie przedmiotów
 
@@ -58,9 +62,7 @@ value / weight
 
 Następnie wszystkie przedmioty są sortowane malejąco według tego współczynnika.
 
-Przedmioty o największej wartości przypadającej na jednostkę wagi będą rozpatrywane jako pierwsze.
-
----
+Przedmioty o największej wartości przypadającej na jednostkę wagi są rozpatrywane jako pierwsze.
 
 ### 3. Rozwiązywanie problemu
 
@@ -72,8 +74,6 @@ Algorytm działa w następujący sposób:
 2. Dodaje go do plecaka tak długo, jak pozwala na to pozostała pojemność.
 3. Po wyczerpaniu możliwości przechodzi do kolejnego przedmiotu.
 4. Proces trwa do momentu zapełnienia plecaka lub przejrzenia wszystkich przedmiotów.
-
----
 
 ### 4. Prezentacja wyników
 
@@ -88,7 +88,7 @@ Program wyświetla:
 
 ### Main.java
 
-Odpowiada za interfejs użytkownika JavaFX oraz komunikację pomiędzy użytkownikiem a algorytmem.
+Odpowiada za komunikację z użytkownikiem oraz uruchomienie algorytmu.
 
 ### Problem.java
 
@@ -98,7 +98,7 @@ Odpowiada za:
 - przechowywanie listy przedmiotów,
 - implementację algorytmu rozwiązującego problem.
 
-### Przedmiot.java
+### Item.java
 
 Reprezentuje pojedynczy przedmiot przechowywany w problemie plecakowym.
 
@@ -110,8 +110,24 @@ Przechowuje wynik działania algorytmu:
 - całkowitą wagę,
 - całkowitą wartość rozwiązania.
 
+### ProblemTest.java
+
+Zawiera testy jednostkowe JUnit sprawdzające poprawność działania programu.
+
 ## Wymagania
 
-- Java 21 (OpenJDK)
+- Java 17 (OpenJDK)
 - Maven
-- JavaFX
+- JUnit 5
+
+## Uruchomienie projektu
+
+1. Otworzyć projekt w IntelliJ IDEA.
+2. Załadować zależności Maven.
+3. Uruchomić klasę `Main.java`.
+4. Wprowadzić:
+   - liczbę przedmiotów,
+   - seed,
+   - pojemność plecaka.
+
+Testy jednostkowe można uruchomić poprzez klasę `ProblemTest.java`.
